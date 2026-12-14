@@ -1,5 +1,7 @@
 # Trader Autopsy
 
+**Live: https://trader-autopsy.vercel.app** · [Demo trader: Peter Brandt](https://trader-autopsy.vercel.app/t/peter-brandt)
+
 **They posted the call. Did it survive?**
 
 Trader Autopsy is a forensic report for public trade calls, built on the [Centaur](https://www.centaur.io) API. Pick a famous trader (Peter Brandt, Serenity, Citrini, or anyone Centaur tracks) and you get:
@@ -30,9 +32,9 @@ You need Node.js 20+ and a free Centaur API key.
 
 | Variable | Required | What it does |
 | --- | --- | --- |
-| `CENTAUR_API_KEY` | yes | Sent as the `x-api-key` header. Server-side only: never prefix it with `NEXT_PUBLIC_`. |
+| `CENTAUR_API_KEY` | yes | Sent as the `x-api-key` header. Server-side only: never prefix it with `NEXT_PUBLIC_`. If this is unset, `CENTAUR_KEY` is read instead. |
 | `NEXT_PUBLIC_SITE_URL` | no | Public URL for share links and OG images. Defaults to the Vercel production URL. |
-| `NEXT_PUBLIC_REPO_URL` | no | Where the Code button points. |
+| `NEXT_PUBLIC_REPO_URL` | no | Where the Code button points. Hidden when unset. |
 
 **Deploy to Vercel**: import the repo, add `CENTAUR_API_KEY` for Production (and Preview), deploy. The key must exist at build time too, because the home page is prerendered and then revalidated every few minutes.
 
