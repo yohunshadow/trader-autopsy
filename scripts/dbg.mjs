@@ -1,0 +1,16 @@
+import { chromium } from "@playwright/test";
+const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
+const ctx = await b.newContext({ viewport: { width: 1920, height: 1080 } });
+const pg = await ctx.newPage();
+await pg.goto("https://trader-autopsy.vercel.app/", { waitUntil: "networkidle" });
+await pg.locator("#trader").click();
+await pg.keyboard.type("brandt", { delay: 140 });
+await pg.locator(".hits button").first().waitFor({ timeout: 15000 });
+await pg.waitForTimeout(800);
+console.log(await pg.locator(".hits button").allInnerTexts());
+const bb = await pg.locator(".hits button").first().boundingBox();
+console.log(bb);
+const el = await pg.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e ? e.outerHTML.slice(0, 200) : null; }, [bb.x + bb.width / 2, bb.y + bb.height / 2]);
+console.log(el);
+await pg.screenshot({ path: "/tmp/dbg5.png" });
+await b.close();

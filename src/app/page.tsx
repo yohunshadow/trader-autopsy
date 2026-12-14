@@ -18,7 +18,7 @@ export default function Home() {
         <div className="wrap hero-body">
           <h1 className="rise">They posted the call. Did it <span className="strike">survive</span>?</h1>
           <p className="lede rise" style={{ ["--i" as string]: 1 }}>Pick a trader. We autopsy every call against the position behind it.</p>
-          <div className="rise" style={{ ["--i" as string]: 2 }}><TraderSearch /></div>
+          <div className="rise search-rise" style={{ ["--i" as string]: 2 }}><TraderSearch /></div>
           <div className="cases rise" style={{ ["--i" as string]: 3 }}>
             <span className="mono">or open a famous file</span>
             {PINNED.map((p) => (

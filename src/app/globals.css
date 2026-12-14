@@ -448,7 +448,7 @@ details.method code { font-family: var(--font-mono); font-size: 0.8125rem; color
 
 /* ---------- Trader Autopsy additions (same tokens, same voice) ---------- */
 .search { position: relative; }
-.hits { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 100; list-style: none; margin: 0; padding: 6px; border-radius: var(--r-1); background: var(--ink-2); border: 1px solid var(--line-2); box-shadow: 0 24px 60px var(--shadow-deep); }
+.hits { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 100; list-style: none; margin: 0; padding: 6px; border-radius: var(--r-1); background: var(--ink); border: 1px solid var(--line-2); box-shadow: 0 24px 60px var(--shadow-deep); }
 .hits button { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; padding: 8px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--paper); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--dur-micro); }
 .hits button:hover, .hits button:focus-visible { background: var(--ink-3); outline: none; }
 .hits img, .hits .ph, .slab-row img, .slab-row .ph { border-radius: 50%; object-fit: cover; background: var(--ink-3); }
@@ -525,3 +525,6 @@ details.method code { font-family: var(--font-mono); font-size: 0.8125rem; color
 @media (max-width: 640px) { .hide-sm { display: none; } }
 .toe-body .t1 { font-size: clamp(1.05rem, 1.7vw, 1.35rem); line-height: 1.05; }
 .toe-body .t2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+
+/* search results must paint above the sibling reveal, which keeps a transform stacking context */
+.search-rise { position: relative; z-index: 50; }

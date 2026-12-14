@@ -10,11 +10,11 @@ export class CentaurError extends Error {
 }
 
 export function hasKey() {
-  return Boolean(process.env.CENTAUR_API_KEY);
+  return Boolean(process.env.CENTAUR_API_KEY || process.env.CENTAUR_KEY);
 }
 
 async function call<T>(path: string, init?: { body?: unknown }): Promise<T> {
-  const key = process.env.CENTAUR_API_KEY;
+  const key = process.env.CENTAUR_API_KEY || process.env.CENTAUR_KEY;
   if (!key) throw new CentaurError("CENTAUR_API_KEY is not set on the server.", 503, "NO_KEY");
   const res = await fetch(BASE + path, {
     method: init?.body ? "POST" : "GET",
